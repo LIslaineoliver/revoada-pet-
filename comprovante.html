@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Guz">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprovante - REVOADA PET</title>
+    <link rel="stylesheet" href="css/estilo_petshop.css">
+</head>
+
+<body>
+
+    <main class="comprovante-container">
+
+        <div class="comprovante-card">
+
+            <div class="topo-comprovante">
+                <h2>REVOADA PET</h2>
+                <p>Comprovante de Atendimento</p>
+            </div>
+
+            <hr>
+
+            <div class="dados-comprovante">
+                <p><strong>Nome do Pet:</strong> <span id="nome"></span></p>
+                <p><strong>Espécie:</strong> <span id="especie"></span></p>
+                <p><strong>Sexo:</strong> <span id="sexo"></span></p>
+                <p><strong>Serviços:</strong> <span id="servicos"></span></p>
+                <p id="enderecoLinha" style="display:none;">
+                    <strong>Endereço:</strong> <span id="endereco"></span>
+                </p>
+            </div>
+
+            <div class="acoes-comprovante">
+                <button onclick="window.print()" class="btn-imprimir">
+                    Imprimir Comprovante
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        const nome = localStorage.getItem("nomePet") || "Não informado";
+        const especie = localStorage.getItem("especiePet") || "Não informado";
+        const sexo = localStorage.getItem("sexoPet") || "Não informado";
+        const servicos = localStorage.getItem("listaServicos") || "Não informado";
+        const endereco = localStorage.getItem("enderecoPet");
+
+        document.getElementById("nome").textContent = nome;
+        document.getElementById("especie").textContent = especie;
+        document.getElementById("sexo").textContent = sexo;
+        document.getElementById("servicos").textContent = servicos;
+
+        if (endereco && endereco.trim() !== "") {
+            document.getElementById("enderecoLinha").style.display = "block";
+            document.getElementById("endereco").textContent = endereco;
+        }
+    </script>
+
+</body>
+</html>

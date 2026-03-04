@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Guz">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Pet - REVOADA PET</title>
+    <link rel="stylesheet" href="css/estilo_petshop.css">
+</head>
+
+<body>
+
+    <!-- ================= TOPO ================= -->
+    <header class="topo-site">
+
+        <img src="imagem/banner.png" alt="Imagem de cachorro" class="imagem-topo">
+
+        <h1 class="titulo-site">REVOADA PET</h1>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="conteudo.html">Home</a></li>
+                <li><a href="cadastro_animais.html">Cadastro</a></li>
+                <li><a href="farmacia.html">Farmácia</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- ================= CADASTRO ================= -->
+    <main>
+
+        <section class="cadastro-premium">
+
+            <h2 class="titulo-cadastro">Cadastro do Pet</h2>
+            <p class="subtitulo-cadastro">
+                Registre seu pet para um atendimento exclusivo e personalizado.
+            </p>
+
+            <form id="formCadastro" class="form-cadastro">
+
+                <!-- Nome -->
+                <div class="campo">
+                    <label for="nomePet">Nome do Pet</label>
+                    <input type="text" id="nomePet" placeholder="Digite o nome do pet" required>
+                </div>
+
+                <!-- Espécie -->
+                <div class="campo">
+                    <label for="especiePet">Espécie</label>
+                    <select id="especiePet" required>
+                        <option value="">Selecione</option>
+                        <option value="Cachorro">Cachorro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Pássaro">Pássaro</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <!-- Sexo -->
+                <div class="campo">
+                    <label for="sexoPet">Sexo</label>
+                    <select id="sexoPet" required>
+                        <option value="">Selecione</option>
+                        <option value="Macho">Macho</option>
+                        <option value="Fêmea">Fêmea</option>
+                    </select>
+                </div>
+
+                <!-- Serviços -->
+                <div class="campo">
+                    <label>Serviços Desejados</label>
+
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Banho"> Banho</label>
+                        <label><input type="checkbox" value="Tosa"> Tosa</label>
+                        <label><input type="checkbox" value="Consulta Veterinária"> Consulta Veterinária</label>
+                        <label><input type="checkbox" value="Vacinação"> Vacinação</label>
+                        <label>
+                            <input type="checkbox" id="domicilioCheck" value="Atendimento em Domicílio">
+                            Atendimento em Domicílio
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Endereço (inicia escondido) -->
+                <div class="campo" id="campoEndereco" style="display: none;">
+                    <label for="enderecoPet">Endereço para Atendimento</label>
+                    <input type="text" id="enderecoPet" placeholder="Rua, número, bairro, cidade">
+                </div>
+
+                <button type="submit" class="btn-cadastro">
+                    Finalizar Cadastro
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+
+        const domicilioCheck = document.getElementById("domicilioCheck");
+        const campoEndereco = document.getElementById("campoEndereco");
+        const enderecoInput = document.getElementById("enderecoPet");
+
+        // Mostrar ou esconder campo endereço
+        domicilioCheck.addEventListener("change", function() {
+            if (this.checked) {
+                campoEndereco.style.display = "block";
+                enderecoInput.setAttribute("required", "required");
+            } else {
+                campoEndereco.style.display = "none";
+                enderecoInput.removeAttribute("required");
+                enderecoInput.value = "";
+            }
+        });
+
+        // Envio do formulário
+        document.getElementById("formCadastro").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const nomePet = document.getElementById("nomePet").value.trim();
+            const especiePet = document.getElementById("especiePet").value;
+            const sexoPet = document.getElementById("sexoPet").value;
+            const enderecoPet = enderecoInput.value.trim();
+
+            let servicosSelecionados = [];
+            const checkboxes = document.querySelectorAll(".checkbox-group input:checked");
+
+            checkboxes.forEach(function(checkbox) {
+                servicosSelecionados.push(checkbox.value);
+            });
+
+            localStorage.setItem("nomePet", nomePet);
+            localStorage.setItem("especiePet", especiePet);
+            localStorage.setItem("sexoPet", sexoPet);
+            localStorage.setItem("listaServicos", servicosSelecionados.join(", "));
+            localStorage.setItem("enderecoPet", enderecoPet);
+
+            window.location.href = "comprovante.html";
+
+        });
+
+    </script>
+
+</body>
+</html>
